@@ -1,0 +1,570 @@
+<title>Prasad Cherukuri</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+  /* Layout: a controlled-document sheet — numbered sections, a mono metadata rail,
+     content held to a reading measure with specification tables beside it. */
+  :root {
+    --bg: #F2F5F4;
+    --surface: #FFFFFF;
+    --surface-2: #E9EEED;
+    --ink: #121A1B;
+    --muted: #5B6B6D;
+    --faint: #8496981a;
+    --line: #D4DCDB;
+    --accent: #0C6B67;
+    --accent-ink: #0C6B67;
+    --accent-soft: #DCEDEB;
+    --signal: #9A5B12;
+
+    --font-display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+    --measure: 68ch;
+    --radius: 3px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D1314;
+      --surface: #141C1D;
+      --surface-2: #1A2425;
+      --ink: #E4EDEC;
+      --muted: #94A4A5;
+      --faint: #8496981f;
+      --line: #273334;
+      --accent: #58CFC5;
+      --accent-ink: #58CFC5;
+      --accent-soft: #15302E;
+      --signal: #D9A463;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0D1314;
+    --surface: #141C1D;
+    --surface-2: #1A2425;
+    --ink: #E4EDEC;
+    --muted: #94A4A5;
+    --faint: #8496981f;
+    --line: #273334;
+    --accent: #58CFC5;
+    --accent-ink: #58CFC5;
+    --accent-soft: #15302E;
+    --signal: #D9A463;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 72px;
+  }
+
+  a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+
+  /* ---------- masthead ---------- */
+  .masthead { padding-block: 56px 36px; border-bottom: 1px solid var(--line); }
+
+  .doc-strip {
+    display: flex; flex-wrap: wrap; gap: 8px 22px;
+    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--muted);
+    padding-bottom: 26px;
+  }
+  .doc-strip span { white-space: nowrap; }
+  .doc-strip b { font-weight: 500; color: var(--ink); }
+
+  .status-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: var(--accent-ink); font-weight: 500;
+  }
+  .status-chip::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent); flex: none;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 7vw, 3.7rem);
+    font-weight: 700; letter-spacing: -0.028em; line-height: 1.04;
+  }
+  .role {
+    font-family: var(--font-display);
+    font-size: clamp(1.02rem, 2.6vw, 1.22rem);
+    font-weight: 500; color: var(--accent-ink);
+    margin-top: 10px; letter-spacing: -0.005em;
+  }
+  .lede {
+    max-width: var(--measure);
+    margin-top: 22px; font-size: 1.02rem; color: var(--muted);
+  }
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- contact rail ---------- */
+  .contact {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px; background: var(--line);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    margin-top: 32px; overflow: hidden;
+  }
+  .contact div { background: var(--surface); padding: 13px 15px; min-width: 0; }
+  .contact dt {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 4px;
+  }
+  .contact dd {
+    margin: 0; font-size: 14px; font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .pending { color: var(--signal); font-weight: 500; font-style: italic; }
+
+  /* ---------- sections ---------- */
+  section { padding-block: 44px; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; flex-wrap: wrap; }
+  .sec-no {
+    font-family: var(--font-mono); font-size: 12px; color: var(--accent-ink);
+    letter-spacing: .06em; flex: none;
+  }
+  h2 { font-size: 1.32rem; font-weight: 600; letter-spacing: -0.015em; }
+  .sec-note { font-size: 13px; color: var(--muted); margin-left: auto; }
+
+  /* ---------- metrics ---------- */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 26px 18px; }
+  .metric .n {
+    font-family: var(--font-display); font-size: 2.05rem; font-weight: 600;
+    letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1;
+  }
+  .metric .l {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--muted); margin-top: 5px;
+  }
+
+  /* ---------- experience ---------- */
+  .job-head {
+    display: flex; justify-content: space-between; gap: 10px 26px;
+    flex-wrap: wrap; align-items: baseline; margin-bottom: 4px;
+  }
+  h3 { font-size: 1.06rem; font-weight: 600; letter-spacing: -0.01em; }
+  .when {
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    letter-spacing: .03em; white-space: nowrap;
+  }
+  .org { color: var(--muted); font-size: 14px; }
+  .job-sub {
+    max-width: var(--measure); margin-top: 16px; padding-left: 15px;
+    border-left: 2px solid var(--accent); color: var(--muted); font-size: 14.5px;
+  }
+
+  ul.points { list-style: none; padding: 0; margin: 24px 0 0; max-width: var(--measure); display: grid; gap: 13px; }
+  ul.points li { padding-left: 21px; position: relative; }
+  ul.points li::before {
+    content: ""; position: absolute; left: 0; top: .62em;
+    width: 9px; height: 1px; background: var(--accent);
+  }
+
+  /* ---------- work cards ---------- */
+  .work { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .item { background: var(--surface); padding: 22px 20px; min-width: 0; }
+  .item-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 9px; flex-wrap: wrap; }
+  .item-no { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); flex: none; }
+  .item h3 { font-size: .99rem; }
+  .item p { margin: 0; color: var(--muted); font-size: 14px; max-width: 72ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
+  .tag {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .05em;
+    color: var(--muted); background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 2px; padding: 2.5px 7px;
+    white-space: nowrap;
+  }
+
+  /* ---------- project ---------- */
+  .project {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 26px 22px;
+  }
+  .proj-head { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; align-items: baseline; }
+  .proj-kind {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--accent-ink);
+    background: var(--accent-soft); border-radius: 2px; padding: 3px 8px;
+  }
+  .project p { max-width: var(--measure); color: var(--muted); }
+  .callout {
+    margin-top: 20px; padding: 15px 17px; background: var(--surface-2);
+    border-left: 2px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 14px; max-width: var(--measure);
+  }
+  .callout b { font-family: var(--font-display); font-weight: 600; }
+  code {
+    font-family: var(--font-mono); font-size: .9em;
+    background: var(--faint); padding: 1px 5px; border-radius: 2px;
+  }
+
+  /* ---------- skills ---------- */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 24px 34px; }
+  .skills h3 {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: .09em; text-transform: uppercase; color: var(--muted);
+    padding-bottom: 9px; border-bottom: 1px solid var(--line); margin-bottom: 11px;
+  }
+  .skills p { margin: 0; font-size: 14.5px; }
+
+  /* ---------- footer ---------- */
+  footer {
+    padding-block: 34px 0; margin-top: 8px;
+    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .05em;
+    color: var(--muted); display: flex; justify-content: space-between;
+    gap: 10px 20px; flex-wrap: wrap; text-transform: uppercase;
+  }
+
+  @media (max-width: 560px) {
+    .masthead { padding-block: 38px 30px; }
+    section { padding-block: 34px; }
+  }
+</style>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="doc-strip">
+      <span class="status-chip">Open to Frontend Engineer roles</span>
+      <span>Updated <b>Dec 2026</b></span>
+      <span>Notice <b>Negotiable</b></span>
+    </div>
+
+    <h1>Prasad Cherukuri</h1>
+    <div class="role">Frontend Engineer &middot; React, Next.js, TypeScript</div>
+
+    <p class="lede">
+      I build the screens that regulated factories run on. For the past year I have worked on
+      <strong>QcMetric</strong>, an enterprise Quality Management System used in pharmaceutical
+      manufacturing &mdash; document approval workflows, training records, auto-numbered
+      controlled documents and permission-gated screens, where a wrong status or a mis-formatted
+      record ID is an audit finding, not a cosmetic bug.
+    </p>
+
+    <dl class="contact">
+      <div>
+        <dt>Email</dt>
+        <dd>cherukuriprasad781@gmail.com</dd>
+      </div>
+      <div>
+        <dt>Phone</dt>
+        <dd>+91 84979 07815</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>Hyderabad, India</dd>
+      </div>
+      <div>
+        <dt>GitHub</dt>
+        <dd class="pending">to be added</dd>
+      </div>
+      <div>
+        <dt>LinkedIn</dt>
+        <dd class="pending">to be added</dd>
+      </div>
+    </dl>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">1.0</span>
+      <h2>At a glance</h2>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="n">1 yr+</div>
+        <div class="l">Professional experience</div>
+      </div>
+      <div class="metric">
+        <div class="n">500+</div>
+        <div class="l">Commits shipped in 2026</div>
+      </div>
+      <div class="metric">
+        <div class="n">7</div>
+        <div class="l">Product modules touched</div>
+      </div>
+      <div class="metric">
+        <div class="n">Next 16</div>
+        <div class="l">App Router, React 19, TS</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">2.0</span>
+      <h2>Experience</h2>
+    </div>
+
+    <div class="job-head">
+      <div>
+        <h3>Frontend Developer &mdash; React / Next.js</h3>
+        <div class="org">Aurexa Technologies (P) Limited</div>
+      </div>
+      <div class="when">Nov 2025 &ndash; Present</div>
+    </div>
+
+    <p class="job-sub">
+      QcMetric &mdash; a multi-tenant Quality Management System for regulated manufacturing.
+      Next.js 16 App Router, React 19, TypeScript, Redux Toolkit, React Query, Tailwind and Radix,
+      against a microservices backend with SignalR for live workflow updates.
+    </p>
+
+    <ul class="points">
+      <li>
+        Built document management and approval screens across the full lifecycle &mdash; initiation,
+        authoring, collaboration, review, approval and revert-for-correction &mdash; with every
+        decision e-signed and the live workflow state reflected in the UI.
+      </li>
+      <li>
+        Implemented the Numbering Configuration console, where an administrator composes a record-ID
+        format from ordered segments (text, list, date, increment, wildcard) and sees a live preview
+        of the next code before saving. No screen hard-codes a prefix, so a format redesigned by an
+        administrator reaches every form with no code change.
+      </li>
+      <li>
+        Delivered the training management module &mdash; catalogue, curricula, assessments,
+        assignments, sessions, trainer management and trainee history &mdash; using React Hook Form
+        with Zod to encode multi-field business rules that span several screens.
+      </li>
+      <li>
+        Built a visual workflow builder on React Flow and dnd-kit, letting users design and reorder
+        multi-step approval flows on a drag-and-drop canvas.
+      </li>
+      <li>
+        Enforced role-based access control app-wide through a shared permissions hook, so routes,
+        menu entries and individual actions render according to the signed-in user's rights across a
+        multi-tenant, multi-plant estate.
+      </li>
+      <li>
+        Held client state in Redux Toolkit slices with async thunks and server state in React Query,
+        keeping records consistent across modules and cutting redundant API calls.
+      </li>
+      <li>
+        Worked to a shared design system &mdash; data tables, modals, filters, status badges &mdash;
+        so screens built by different developers behave identically, and extended it with reusable
+        selection and export controls.
+      </li>
+      <li>
+        Shipped on a Git branching workflow in Azure DevOps, working from board items through QA
+        defect resolution to deployment on Azure App Service.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">3.0</span>
+      <h2>Selected work</h2>
+      <span class="sec-note">Problems, not screenshots</span>
+    </div>
+
+    <div class="work">
+      <article class="item">
+        <div class="item-head">
+          <span class="item-no">3.1</span>
+          <h3>Numbering Configuration console</h3>
+        </div>
+        <p>
+          Every controlled record &mdash; a document, a training course, a trainee &mdash; needs an ID
+          in a format the plant's quality unit decides. The console lets administrators build that
+          format from ordered segments and a separator, previews the next code from the server, and
+          keeps one running counter per configuration. Configurations are inactivated, never deleted,
+          because deleting one would lose its counter.
+        </p>
+        <div class="tags"><span class="tag">React Hook Form</span><span class="tag">Zod</span><span class="tag">Redux Toolkit</span><span class="tag">Dynamic forms</span></div>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <span class="item-no">3.2</span>
+          <h3>Document approval lifecycle</h3>
+        </div>
+        <p>
+          Initiation request through authoring, collaboration, review, approval and release. The same
+          form renders differently depending on which workflow step opened it, which outcomes that
+          step declares, and whether the current user has picked up the task. Approvers never write
+          the record &mdash; they complete a workflow action.
+        </p>
+        <div class="tags"><span class="tag">Next.js App Router</span><span class="tag">React Query</span><span class="tag">SignalR</span><span class="tag">E-signatures</span></div>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <span class="item-no">3.3</span>
+          <h3>Shared task inbox</h3>
+        </div>
+        <p>
+          Role-assigned work reaches every holder of that role, so a task has to be picked before it
+          can be worked. The inbox shows unpicked work as available, somebody else's pick as locked
+          with who holds it and for how long, and held steps as read-only &mdash; consistently across
+          the card, the record window and the action bar.
+        </p>
+        <div class="tags"><span class="tag">Redux Toolkit</span><span class="tag">Optimistic UI</span><span class="tag">Real-time</span></div>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <span class="item-no">3.4</span>
+          <h3>Training management module</h3>
+        </div>
+        <p>
+          Catalogue, curricula, assessments, assignments, classroom sessions, trainers and trainee
+          history, plus a trainee-facing view of their own assignments. One status vocabulary runs
+          through the whole module, rendered from a shared badge component rather than a per-screen
+          label map.
+        </p>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Zod</span><span class="tag">Tailwind</span><span class="tag">Radix UI</span></div>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <span class="item-no">3.5</span>
+          <h3>Visual workflow builder</h3>
+        </div>
+        <p>
+          A canvas where a quality administrator lays out an approval flow &mdash; steps, roles,
+          outcomes and routing &mdash; by dragging nodes, instead of filing a change request with
+          engineering.
+        </p>
+        <div class="tags"><span class="tag">React Flow</span><span class="tag">dnd-kit</span><span class="tag">Canvas UI</span></div>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <span class="item-no">3.6</span>
+          <h3>Tenant onboarding &amp; access control</h3>
+        </div>
+        <p>
+          Organization, plant, department and user setup for a new tenant, with invitations and role
+          assignment. Permission checks go through one hook, never a role string read inline, so
+          adding a permission does not mean auditing every screen for a stray comparison.
+        </p>
+        <div class="tags"><span class="tag">Multi-tenancy</span><span class="tag">RBAC</span><span class="tag">JWT</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">4.0</span>
+      <h2>Personal project</h2>
+    </div>
+
+    <div class="project">
+      <div class="proj-head">
+        <h3>SaaS Control Plane</h3>
+        <span class="proj-kind">In progress &middot; 2026</span>
+      </div>
+      <p style="margin-top:10px">
+        The operator console behind a multi-tenant SaaS: tenant lifecycle, memberships and per-tenant
+        roles, invitations with single-use tokens, plan enforcement and an append-only audit trail.
+        Built to understand the server side of the products I work on &mdash; Next.js 16 with server
+        actions, Postgres via Drizzle, better-auth for sessions, Vitest for the suite.
+      </p>
+      <div class="callout">
+        <b>The part worth reading.</b> Tenant isolation is enforced by Postgres row-level security,
+        not by a <code>WHERE</code> clause the next developer might forget. The application connects
+        as a role without <code>BYPASSRLS</code> and sets tenant context inside the transaction. The
+        isolation test proves the database refuses another tenant's rows &mdash; and I verify the test
+        can fail by switching the policies off and watching four of five assertions break. A test that
+        still passes with RLS off is testing the ORM.
+      </div>
+      <div class="tags" style="margin-top:18px">
+        <span class="tag">Next.js 16</span><span class="tag">PostgreSQL</span><span class="tag">Row-Level Security</span><span class="tag">Drizzle ORM</span><span class="tag">better-auth</span><span class="tag">Vitest</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">5.0</span>
+      <h2>Technical skills</h2>
+    </div>
+
+    <div class="skills">
+      <div>
+        <h3>Languages</h3>
+        <p>TypeScript, JavaScript (ES6+), HTML5, CSS3, SQL</p>
+      </div>
+      <div>
+        <h3>Framework</h3>
+        <p>React 19, Next.js 16 (App Router, SSR, Server Components), React Flow, dnd-kit, Recharts</p>
+      </div>
+      <div>
+        <h3>State</h3>
+        <p>Redux Toolkit (slices, async thunks), TanStack Query v5, React Context, custom hooks</p>
+      </div>
+      <div>
+        <h3>Forms &amp; validation</h3>
+        <p>React Hook Form, Zod schemas, dirty-field PATCH updates, multi-step wizards</p>
+      </div>
+      <div>
+        <h3>UI &amp; styling</h3>
+        <p>Tailwind CSS, Radix UI, class-variance-authority, responsive and accessible component design</p>
+      </div>
+      <div>
+        <h3>APIs &amp; data</h3>
+        <p>REST, Axios, microservices, JWT auth, SignalR, PostgreSQL, Drizzle ORM</p>
+      </div>
+      <div>
+        <h3>Tooling</h3>
+        <p>Git, Azure DevOps (Repos, Boards, Pipelines), Azure App Service, Vitest, npm, pnpm, Chrome DevTools</p>
+      </div>
+      <div>
+        <h3>Ways of working</h3>
+        <p>Agile / Scrum, component-driven architecture, code review, QA defect triage, regulated-domain requirements</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-no">6.0</span>
+      <h2>Education</h2>
+    </div>
+    <div class="job-head">
+      <div>
+        <h3>B.Tech, Civil Engineering</h3>
+        <div class="org">St. Ann's College of Engineering and Technology, Chirala</div>
+      </div>
+      <div class="when">2022</div>
+    </div>
+    <p class="lede" style="margin-top:16px; font-size:14.5px">
+      I moved into software after graduating and learned front-end development by building and
+      shipping it. The engineering habits carried over: read the specification, respect the
+      tolerances, and document what you changed.
+    </p>
+  </section>
+
+  <footer>
+    <span>Prasad Cherukuri &middot; Frontend Engineer</span>
+    <span>Rev. Dec 2026</span>
+  </footer>
+
+</div>
