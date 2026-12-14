@@ -301,10 +301,6 @@
         <div class="l">Professional experience</div>
       </div>
       <div class="metric">
-        <div class="n">500+</div>
-        <div class="l">Commits shipped in 2026</div>
-      </div>
-      <div class="metric">
         <div class="n">7</div>
         <div class="l">Product modules touched</div>
       </div>
@@ -479,14 +475,37 @@
     <div class="project">
       <div class="proj-head">
         <h3>SaaS Control Plane</h3>
-        <span class="proj-kind">In progress &middot; 2026</span>
+        <span class="proj-kind">Stages 1&ndash;6 built &middot; 2026</span>
       </div>
       <p style="margin-top:10px">
-        The operator console behind a multi-tenant SaaS: tenant lifecycle, memberships and per-tenant
-        roles, invitations with single-use tokens, plan enforcement and an append-only audit trail.
-        Built to understand the server side of the products I work on &mdash; Next.js 16 with server
-        actions, Postgres via Drizzle, better-auth for sessions, Vitest for the suite.
+        The operator console behind a multi-tenant SaaS &mdash; the screens a support engineer uses, not
+        a dashboard with a revenue chart. Built against a written requirements document to understand
+        the server side of the products I work on: Next.js 16 with server actions, Postgres via
+        Drizzle, better-auth for sessions, Vitest for the suite.
       </p>
+      <ul class="points" style="margin-top:18px">
+        <li>
+          <b>Tenancy and lifecycle.</b> Tenants, memberships and per-tenant roles; invitations with
+          single-use tokens; a lifecycle state machine with exactly one writer of <code>status</code>;
+          suspension, offboarding export and purge after thirty days.
+        </li>
+        <li>
+          <b>Audit trail.</b> Append-only and hash-chained, with a verification script that detects a
+          broken link in the chain. State for one entity can be rebuilt by replaying the trail, and
+          gaps are reported rather than smoothed over.
+        </li>
+        <li>
+          <b>Plans, metering and billing.</b> A plan catalogue held in rows, not constants; seat limits
+          and feature gates enforced server-side; usage metering on monthly partitions with quotas and
+          a soft block; Stripe webhooks and dunning with a grace period.
+        </li>
+        <li>
+          <b>Operator tooling.</b> Time-boxed support impersonation, read-only by default; a durable
+          Postgres job queue with retries; workspace API keys with bearer auth, treated as a third kind
+          of audit actor beside users and operators; rate limits on sign-in, invite acceptance and
+          usage ingest.
+        </li>
+      </ul>
       <div class="callout">
         <b>The part worth reading.</b> Tenant isolation is enforced by Postgres row-level security,
         not by a <code>WHERE</code> clause the next developer might forget. The application connects
@@ -495,8 +514,13 @@
         can fail by switching the policies off and watching four of five assertions break. A test that
         still passes with RLS off is testing the ORM.
       </div>
+      <p style="margin-top:18px; font-size:14px">
+        The README lists what is <em>not</em> built beside what is &mdash; observability, deployment and
+        the remaining test kinds are open. An earlier version of it claimed the project was finished
+        when it was not; a review caught that, and the correction stayed in the file.
+      </p>
       <div class="tags" style="margin-top:18px">
-        <span class="tag">Next.js 16</span><span class="tag">PostgreSQL</span><span class="tag">Row-Level Security</span><span class="tag">Drizzle ORM</span><span class="tag">better-auth</span><span class="tag">Vitest</span>
+        <span class="tag">Next.js 16</span><span class="tag">PostgreSQL</span><span class="tag">Row-Level Security</span><span class="tag">Drizzle ORM</span><span class="tag">better-auth</span><span class="tag">Stripe</span><span class="tag">Vitest</span><span class="tag">Server Actions</span>
       </div>
     </div>
   </section>
